@@ -13,9 +13,18 @@ st.set_page_config(
 )
 
 # Check the API key BEFORE importing anything that needs it
-if not os.getenv("OPENAI_API_KEY"):
-    st.error("OPENAI_API_KEY is missing. Add it to your .env file and restart the app.")
+api_key = os.getenv("OPENAI_API_KEY")          # laptop: from .env
+if not api_key:
+    try:
+        api_key = st.secrets["OPENAI_API_KEY"]  # Streamlit Cloud: from Secrets
+    except Exception:
+        api_key = None
+
+if not api_key:
+    st.error("OPENAI_API_KEY is missing. Add it to .env (local) or Secrets (Streamlit Cloud).")
     st.stop()
+
+os.environ["OPENAI_API_KEY"] = api_key  # so the OpenAI/LangChain code can find it
 
 from main import add_document, prepare_question, delete_document, list_documents
 from llm import stream_answer, NOT_FOUND
