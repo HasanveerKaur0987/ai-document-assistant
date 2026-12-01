@@ -3,7 +3,6 @@
 A retrieval-augmented generation (RAG) application for asking questions about PDF documents. Every answer cites the file and page it came from, and the app replies "not found" when the documents do not contain the answer.
 
 **Live demo:** https://ai-document-assistant-ra.streamlit.app
-**Demo video:** VIDEO_LINK
 
 ![App screenshot](docs/SCREENSHOT_FILE_NAME.png)
 
