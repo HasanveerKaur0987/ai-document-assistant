@@ -4,7 +4,7 @@ A retrieval-augmented generation (RAG) application for asking questions about PD
 
 **Live demo:** https://ai-document-assistant-ra.streamlit.app
 
-![App screenshot](docs/SCREENSHOT_FILE_NAME.png)
+![App screenshot](docs/screenshot.png)
 
 ## Highlights
 
